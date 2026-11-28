@@ -94,8 +94,10 @@ export async function joinGame(code: string, input: { name?: string; staffId?: s
 
 // ---------- Answer ----------
 export async function submitAnswer(code: string, b: { playerId?: string; token?: string; qIndex?: number; choice?: string }) {
-  const game = await findGame(code);
-  const player = b.playerId ? await db.player.findUnique({ where: { id: b.playerId } }) : null;
+  const [game, player] = await Promise.all([
+    findGame(code),
+    typeof b.playerId === "string" ? db.player.findUnique({ where: { id: b.playerId } }) : null,
+  ]);
   if (!player || player.gameId !== game.id || player.token !== b.token) throw new HttpError(401, "Not authorised.");
   if (!LETTERS.includes(b.choice as Letter)) throw new HttpError(400, "Pick A, B, C or D.");
   const now = Date.now();
@@ -298,11 +300,17 @@ export async function hostState(code: string, hostToken: string | null): Promise
 
 export async function playerState(code: string, playerId: string | null, playerToken: string | null): Promise<PlayerState> {
   const game = await findGame(code);
-  const questions = await gameQuestions(game);
+  const [questions, player, playerCount, current] = await Promise.all([
+    gameQuestions(game),
+    playerId ? db.player.findUnique({ where: { id: playerId } }) : null,
+    db.player.count({ where: { gameId: game.id } }),
+    // The player's answer to the open question, fetched up front to save a round trip.
+    game.phase === "question" && playerId
+      ? db.answer.findUnique({ where: { playerId_qIndex: { playerId, qIndex: game.qIndex } }, select: { choice: true } })
+      : null,
+  ]);
   const total = questions.length;
-  const player = playerId ? await db.player.findUnique({ where: { id: playerId } }) : null;
   const valid = player && player.gameId === game.id && player.token === playerToken;
-  const playerCount = await db.player.count({ where: { gameId: game.id } });
   const state: PlayerState = { ...publicState(game, questions, playerCount), me: null, top: null };
   if (!valid) return state;
 
@@ -310,8 +318,7 @@ export async function playerState(code: string, playerId: string | null, playerT
   state.me = me;
 
   if (game.phase === "question") {
-    const a = await db.answer.findUnique({ where: { playerId_qIndex: { playerId: player.id, qIndex: game.qIndex } }, select: { choice: true } });
-    me.choice = (a?.choice as Letter) ?? null;
+    me.choice = (current?.choice as Letter) ?? null;
     return state;
   }
   if (game.phase === "lobby") return state;

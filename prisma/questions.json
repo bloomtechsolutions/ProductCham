@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1,
+    "category": "Individual Banking",
+    "product": "Lui Financing",
+    "text": "A customer received salary through BML payroll for 12 months, but one month was credited by ordinary transfer rather than payroll. Their credit history is satisfactory. What should the advisor conclude about instant approval?",
+    "options": [
+      "The total of 12 salary credits is sufficient",
+      "Instant approval applies because credit history is satisfactory",
+      "The consecutive payroll requirement has not been established; assess through the applicable process",
+      "The customer is permanently ineligible for Lui Financing"
+    ],
+    "correct": "C",
+    "explanation": "Instant approval requires consecutive qualifying payroll credits and satisfactory credit history; failing the instant route does not establish permanent ineligibility.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/personal/financing/lui-financing"
+  },
+  {
+    "number": 2,
+    "category": "Individual Banking",
+    "product": "USD Visa Credit Card",
+    "text": "A customer earning USD wants overseas card spending without submitting foreign transaction limit increase requests and can repay in USD. Which advice best matches the product?",
+    "options": [
+      "Keep an MVR Visa card and settle in USD to remove its foreign limit",
+      "Use a USD Visa Credit Card, subject to its applicable credit and transaction conditions",
+      "Use an MVR credit card linked to a USD savings account",
+      "Use a USD Visa Credit Card and repay its outstanding balance in MVR cash"
+    ],
+    "correct": "B",
+    "explanation": "The USD Visa product is designed for USD repayment and avoids the foreign limit increase request process; this does not mean unlimited spending.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/personal/cards/credit-cards"
+  },
+  {
+    "number": 3,
+    "category": "Individual Banking",
+    "product": "Islamic Personal Financing",
+    "text": "A salaried customer wants Shariah-compliant financing for household appliances, not an investment product. Which recommendation is most appropriate?",
+    "options": [
+      "Islamic Personal Financing, subject to eligible purchase and assessment",
+      "Islamic Business Development Financing because appliances are durable assets",
+      "General Investment Account because the purchase is for personal use",
+      "Home Purchase Financing because appliances are for a residence"
+    ],
+    "correct": "A",
+    "explanation": "The purpose is personal consumption, not business development, investment or property acquisition.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/islamic/financing-products/personal-financing"
+  },
+  {
+    "number": 4,
+    "category": "Individual Banking",
+    "product": "Unsecured repayments",
+    "text": "The 7th of a month is a public holiday, the 6th is a working day, and the 8th is the next working day. When should an Islamic Personal Financing customer ensure funds are available for automatic repayment?",
+    "options": [
+      "On the 7th, regardless of the holiday",
+      "On the 8th, because processing moves forward",
+      "By the end of the 7th, for processing on the 8th",
+      "By the deduction on the 6th, the preceding working day"
+    ],
+    "correct": "D",
+    "explanation": "The normal deduction date is the 7th; when it is a holiday, the deduction moves to the preceding working day.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/islamic/financing-products/personal-financing"
+  },
+  {
+    "number": 5,
+    "category": "Individual Banking",
+    "product": "Credit Card",
+    "text": "A customer transfers MVR from a credit card to their own savings account and immediately pays a merchant using the savings account. How is the original card transaction classified?",
+    "options": [
+      "Retail purchase because the ultimate beneficiary is a merchant",
+      "Cash advance because the card funded a savings account",
+      "Retail purchase if the funds are spent on the same day",
+      "Balance transfer because both accounts belong to the same customer"
+    ],
+    "correct": "B",
+    "explanation": "Classification follows the original card transaction, not the subsequent use of funds.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/faq-bml-internet-banking-and-mobile-banking"
+  },
+  {
+    "number": 6,
+    "category": "Individual Banking",
+    "product": "General Investment Account",
+    "text": "A customer has surplus funds for a defined term, prefers Shariah-compliant investment and does not want to borrow. Which recommendation meets all three requirements?",
+    "options": [
+      "Conventional fixed deposit, because any fixed term is Shariah-compliant",
+      "Islamic Personal Financing backed by savings",
+      "Islamic General Investment Account, with applicable investment terms explained",
+      "Islamic Current Account, because every Islamic account is a term investment"
+    ],
+    "correct": "C",
+    "explanation": "A General Investment Account is the relevant Islamic investment product; financing and transactional accounts serve different needs.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/islamic/personal-accounts/general-investment-account"
+  },
+  {
+    "number": 7,
+    "category": "Individual Banking",
+    "product": "Home Purchase Financing",
+    "text": "An existing homeowner wants to buy a second apartment in a development still under construction. Which statement is most accurate?",
+    "options": [
+      "Existing ownership is allowed, but the development must be approved by BML and other eligibility conditions apply",
+      "Existing ownership is allowed, so project approval is unnecessary",
+      "Only first-time buyers can apply for an apartment under construction",
+      "The customer must use Home Equity Financing because they own a property"
+    ],
+    "correct": "A",
+    "explanation": "Existing owners may apply; an under-development project still requires bank approval.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/personal/financing/home-purchase-financing"
+  },
+  {
+    "number": 8,
+    "category": "Individual Banking",
+    "product": "SplitPay",
+    "text": "A customer makes a normal card purchase at a SplitPay-enabled merchant but does not select an instalment plan at checkout. What should the advisor say about the standard SplitPay purchase flow?",
+    "options": [
+      "The purchase automatically becomes a three-month plan",
+      "Every purchase at an enabled merchant defaults to instalments",
+      "The merchant selects the repayment tenure after settlement",
+      "The customer must select an eligible instalment plan during checkout; merchant participation alone does not convert the purchase"
+    ],
+    "correct": "D",
+    "explanation": "The standard checkout flow requires the customer to choose instalments and tenure.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/bml-splitpay"
+  },
+  {
+    "number": 9,
+    "category": "Business & SME Banking",
+    "product": "Working Capital Finance",
+    "text": "An established importer needs a bank-issued instrument to support payment to an overseas supplier, rather than cash for a permanent asset. Which product family specifically includes a Letter of Credit?",
+    "options": [
+      "Business Development Loan",
+      "Working Capital Finance",
+      "Advance Merchant Settlement",
+      "Green Financing"
+    ],
+    "correct": "B",
+    "explanation": "Working Capital Finance includes trade facilities such as Letters of Credit.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/business-and-sme/bml-business-financing/working-capital-finance"
+  },
+  {
+    "number": 10,
+    "category": "Business & SME Banking",
+    "product": "Advance Merchant Settlement",
+    "text": "A registered retailer accepts BML card payments for eight months, averages MVR 25,000 monthly in card sales and has no overdue financial obligations. A colleague says the business must wait until month 12. Which response reflects the updated published criteria?",
+    "options": [
+      "The colleague is right; 12 months remains mandatory",
+      "Eight months qualifies only when monthly card sales exceed MVR 50,000",
+      "The stated six-month history and MVR 20,000 volume thresholds are met; full assessment still applies",
+      "The merchant qualifies for automatic approval without further assessment"
+    ],
+    "correct": "C",
+    "explanation": "BML announced a six-month merchant history threshold; meeting initial requirements is not an approval guarantee.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/articles/930/bank-of-maldives-announces-positive-changes-to-advance-merchant-settlement-facility"
+  },
+  {
+    "number": 11,
+    "category": "Business & SME Banking",
+    "product": "Advance Merchant Settlement",
+    "text": "Two eligible merchants request MVR 2 million each. One has much lower card collections than the other. How should the advisor explain the published maximum?",
+    "options": [
+      "Both receive MVR 2 million if they meet minimum merchant volume",
+      "Both receive the same limit because merchant history is the same",
+      "The maximum is based on total turnover including all non-card receipts",
+      "MVR 2 million is the product ceiling, not an entitlement; the approved amount depends on merchant card collections and assessment"
+    ],
+    "correct": "D",
+    "explanation": "The published ceiling is MVR 2 million; the facility is linked to card payments collected through BML.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/articles/930/bank-of-maldives-announces-positive-changes-to-advance-merchant-settlement-facility"
+  },
+  {
+    "number": 12,
+    "category": "Business & SME Banking",
+    "product": "Merchant Portal / mPOS",
+    "text": "A registered Instagram seller wants to collect remote card payments without building a website or requiring customers to visit the shop. Which solution directly supports this?",
+    "options": [
+      "Merchant Portal or mPOS payment request, subject to merchant onboarding",
+      "Physical POS only, with the customer present",
+      "An e-commerce website is mandatory before any remote card payment",
+      "Advance Merchant Settlement, since it is linked to card collections"
+    ],
+    "correct": "A",
+    "explanation": "Payment requests support remote payment collection; merchant financing is not a payment acceptance channel.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/merchant-portal-mpos"
+  },
+  {
+    "number": 13,
+    "category": "Business & SME Banking",
+    "product": "Merchant SplitPay",
+    "text": "A merchant sells an item through a 12-month SplitPay plan. Which statement correctly describes the merchant settlement?",
+    "options": [
+      "The merchant receives 12 monthly payments less fees",
+      "The merchant receives the full transaction amount with no applicable fees",
+      "The merchant receives the transaction amount upon settlement, net of applicable merchant fees",
+      "The merchant receives only the first instalment and the Bank guarantees the rest"
+    ],
+    "correct": "C",
+    "explanation": "The instalment plan affects the cardholder, not the timing of the merchant receiving the sale proceeds; applicable merchant fees still apply.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/business-and-sme/business-banking-services/merchant-services"
+  },
+  {
+    "number": 14,
+    "category": "Business & SME Banking",
+    "product": "Islamic Business Development Financing",
+    "text": "A business owner asks whether the advertised 70% project financing means they can proceed without demonstrating their remaining contribution. Which explanation is correct?",
+    "options": [
+      "70% refers to the customer equity share",
+      "The advertised bank share is 70%; the remaining 30% is customer contribution, subject to assessment",
+      "The Bank automatically covers the remaining 30% with a second facility",
+      "The 70% figure applies only to the value of the collateral, not project cost"
+    ],
+    "correct": "B",
+    "explanation": "The published feature is 70% of project cost funded by the Bank; the remaining share is customer contribution.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/business-and-sme/bml-business-financing/business-development-financing"
+  },
+  {
+    "number": 15,
+    "category": "Business & SME Banking",
+    "product": "Green Financing",
+    "text": "A household wants rooftop solar and a retailer wants solar equipment for business operations. Which statement about Green Financing is accurate?",
+    "options": [
+      "Only the household is eligible because the product appears under personal banking",
+      "Only the retailer is eligible because energy savings must generate business income",
+      "Both automatically qualify because solar is green technology",
+      "Both customer categories can apply for eligible green technology, subject to individual assessment"
+    ],
+    "correct": "D",
+    "explanation": "Green Financing is available to personal and business customers; eligibility and approval are separate.",
+    "points": 10,
+    "source": "https://www.bankofmaldives.com.mv/personal/financing/green-financing"
+  }
+]

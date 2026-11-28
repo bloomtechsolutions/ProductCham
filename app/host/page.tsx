@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Brand } from "@/components/Brand";
-import { ExpandIcon, ScreenIcon, ShrinkIcon } from "@/components/Icons";
+import { ArrowLeftIcon, DownloadIcon, ExpandIcon, ScreenIcon, ShrinkIcon } from "@/components/Icons";
 import { Board, Stage } from "@/components/Stage";
 import { ACTIVITY, EVENT } from "@/lib/types";
 import { useFullscreen } from "@/lib/useFullscreen";
-import { useHostGame } from "@/lib/useHostGame";
+import { nextStep, readAuto, useHostGame, writeAuto } from "@/lib/useHostGame";
 
 const KEY = "bmlpc:host";
 type Session = { code: string; hostToken: string };
@@ -14,6 +14,8 @@ export default function HostPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [pin, setPin] = useState("");
+  const [seconds, setSeconds] = useState(30);
+  const [bonus, setBonus] = useState(5);
   const [pinRequired, setPinRequired] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -32,7 +34,7 @@ export default function HostPage() {
     setBusy(true);
     setErr(null);
     try {
-      const res = await fetch("/api/game", { method: "POST", body: JSON.stringify({ pin }) });
+      const res = await fetch("/api/game", { method: "POST", body: JSON.stringify({ pin, seconds, bonus }) });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error);
       const s = { code: j.code, hostToken: j.hostToken };
@@ -63,8 +65,20 @@ export default function HostPage() {
             <h1>Host <span>{ACTIVITY}</span></h1>
           </div>
           <p className="muted" style={{ fontSize: "1.1rem", margin: 0 }}>
-            Create a game, then open the presentation screen on the projector. Players scan the QR code to register.
+            Create a game, then open the presentation screen on the projector. Staff scan the QR code on their phones to register.
           </p>
+          <div className="row" style={{ alignItems: "stretch" }}>
+            <label className="field grow">
+              <span>Seconds per question</span>
+              <select value={seconds} onChange={(e) => setSeconds(Number(e.target.value))}>
+                {[20, 30, 45, 60, 90].map((s) => <option key={s} value={s}>{s} seconds</option>)}
+              </select>
+            </label>
+            <label className="field grow">
+              <span>Streak bonus <small>(3 in a row)</small></span>
+              <input type="number" min={0} max={100} value={bonus} onChange={(e) => setBonus(Number(e.target.value))} />
+            </label>
+          </div>
           {pinRequired && (
             <label className="field">
               <span>Host PIN</span>
@@ -81,7 +95,9 @@ export default function HostPage() {
 
 function HostGame({ session, onReset }: { session: Session; onReset: () => void }) {
   const { code, hostToken } = session;
-  const { data, error, remaining, busy, act } = useHostGame(code, hostToken);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => setAuto(readAuto()), []);
+  const { data, error, remaining, untilNext, busy, act } = useHostGame(code, hostToken, auto);
   const fs = useFullscreen();
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
@@ -98,19 +114,17 @@ function HostGame({ session, onReset }: { session: Session; onReset: () => void 
   }
   if (!data) return <main className="wrap"><p className="muted">Loading…</p></main>;
 
-  const primary = (() => {
-    switch (data.phase) {
-      case "lobby": return { label: `Start game (${data.players.length} players)`, action: "start", disabled: data.players.length === 0 };
-      case "question": return { label: "Reveal answer now", action: "reveal", disabled: false };
-      case "reveal": return { label: data.qIndex + 1 >= data.total ? "Show final results" : "Next question", action: "next", disabled: false };
-      default: return null;
-    }
-  })();
+  const step = nextStep(data);
+  const primaryAction = data.phase === "lobby" ? "start" : "next";
+  const canBack = (data.phase === "review" && data.reviewIndex > -1) || data.phase === "standings";
 
   const status =
-    data.phase === "lobby" ? "Lobby — waiting for players"
-    : data.phase === "question" ? `Question ${data.qIndex + 1} of ${data.total} · ${Math.ceil(remaining)}s left · ${data.answered}/${data.players.length} answered`
-    : data.phase === "reveal" ? `Answer revealed · Question ${data.qIndex + 1} of ${data.total}`
+    data.phase === "lobby" ? `Lobby — ${data.players.length} registered`
+    : data.phase === "question" ? (data.closed
+        ? `Q${data.qIndex + 1} closed · ${data.answered}/${data.players.length} answered`
+        : `Q${data.qIndex + 1} of ${data.total} · ${Math.ceil(remaining)}s left · ${data.answered}/${data.players.length} answered`)
+    : data.phase === "review" ? `Reviewing round ${data.round}`
+    : data.phase === "standings" ? `Standings after round ${data.round}`
     : "Game finished";
 
   return (
@@ -120,42 +134,54 @@ function HostGame({ session, onReset }: { session: Session; onReset: () => void 
         <div className="meta">
           <span className="pill">Game {code}</span>
           <a className="btn sm ghost" href={screenUrl} target="_blank" rel="noopener">
-            <ScreenIcon />Open presentation screen
+            <ScreenIcon />Presentation screen
           </a>
           {fs.supported && (
             <button className="btn sm ghost" onClick={fs.toggle} title="Fullscreen (F)">
-              {fs.isFull ? <ShrinkIcon /> : <ExpandIcon />}{fs.isFull ? "Exit fullscreen" : "Fullscreen"}
+              {fs.isFull ? <ShrinkIcon /> : <ExpandIcon />}{fs.isFull ? "Exit" : "Fullscreen"}
             </button>
           )}
         </div>
       </header>
 
       {error && <div className="wrap"><div className="err">{error}</div></div>}
-      <Stage data={data} joinUrl={joinUrl} remaining={remaining} docked />
+      <Stage data={data} joinUrl={joinUrl} remaining={remaining} untilNext={untilNext} docked />
 
-      {data.phase === "finished" && data.leaderboard && (
+      {(data.phase === "finished" || data.phase === "standings") && data.leaderboard && (
         <div className="wrap stack">
           <div className="card stack">
             <div className="row between">
               <h2>Full results</h2>
-              <span className="muted">Ranked by score, then fastest total answer time</span>
+              <a className="btn sm ghost" href={`/api/game/${code}/export?host=${encodeURIComponent(hostToken)}`}>
+                <DownloadIcon />Download CSV
+              </a>
             </div>
-            <Board rows={data.leaderboard} full />
+            <span className="muted">Ranked by points (incl. streak bonus), then fastest total answer time on correct answers</span>
+            <div className="table-scroll"><Board rows={data.leaderboard} full /></div>
           </div>
         </div>
       )}
 
       <div className="dock">
-        <span className="status">{status}</span>
+        <div className="row" style={{ gap: 14 }}>
+          <span className="status">{status}</span>
+          <label className="toggle" title="Close a question once everyone has answered, and move to the next question after 3 seconds">
+            <input type="checkbox" checked={auto} onChange={(e) => { setAuto(e.target.checked); writeAuto(e.target.checked); }} />
+            Auto-advance
+          </label>
+        </div>
         <div className="row">
           {data.phase !== "finished" && data.phase !== "lobby" && (
-            <button className="btn ghost" disabled={busy} onClick={() => confirm("End the game now and show results?") && act("end")}>
+            <button className="btn ghost" disabled={busy} onClick={() => confirm("End the game now and show final results?") && act("end")}>
               End game
             </button>
           )}
           {data.phase === "finished" && <button className="btn ghost" onClick={onReset}>Host a new game</button>}
-          {primary && (
-            <button className="btn" disabled={busy || primary.disabled} onClick={() => act(primary.action)}>{primary.label}</button>
+          {canBack && (
+            <button className="btn ghost" disabled={busy} onClick={() => act("prev")} title="Back (←)"><ArrowLeftIcon />Back</button>
+          )}
+          {step && (
+            <button className="btn" disabled={busy || step.disabled} onClick={() => act(primaryAction)} title="Next (→ or Space)">{step.label}</button>
           )}
         </div>
       </div>

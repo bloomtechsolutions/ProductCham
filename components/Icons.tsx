@@ -46,3 +46,14 @@ export const CrossIcon = ({ className }: P) => (
 export const BoltIcon = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
 );
+export const FireIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+    <path d="M12 2c.6 3.2-1.2 5-2.6 6.6C8 10.2 7 11.7 7 14a5 5 0 0 0 10 0c0-1.9-.8-3.4-1.8-4.6-.2 1.3-.9 2.3-1.9 2.8.4-3.6-.6-7.6-1.3-10.2Z" />
+  </svg>
+);
+export const ArrowLeftIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+);
+export const DownloadIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+);

@@ -1,0 +1,87 @@
+// BML Product Champion — Prisma schema (PostgreSQL).
+// Apply with `npx prisma migrate deploy` (runs automatically in `npm run build` on Vercel).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Question bank. Each game uses the active questions in `number` order.
+model Question {
+  id          Int      @id @default(autoincrement())
+  number      Int      @unique
+  category    String
+  product     String
+  text        String
+  options     String[] // [A, B, C, D]
+  correct     String   @db.Char(1) // "A" | "B" | "C" | "D"
+  explanation String   @default("")
+  points      Int      @default(10)
+  source      String?
+  active      Boolean  @default(true)
+  answers     Answer[]
+}
+
+enum Phase {
+  lobby
+  question // a question is open (or just closed, when now >= endsAt)
+  review // facilitator walks through the round's answers; reviewIndex -1 = round overview
+  standings // leaderboard after a round
+  finished
+}
+
+model Game {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  hostToken       String
+  phase           Phase     @default(lobby)
+  qIndex          Int       @default(-1)
+  reviewIndex     Int       @default(-1)
+  questionIds     Int[]
+  questionSeconds Int       @default(30)
+  roundSize       Int       @default(5)
+  streakLength    Int       @default(3)
+  streakBonus     Int       @default(5)
+  startedAt       DateTime?
+  endsAt          DateTime?
+  createdAt       DateTime  @default(now())
+  players         Player[]
+  answers         Answer[]
+}
+
+model Player {
+  id         String   @id @default(cuid())
+  gameId     String
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  name       String
+  staffId    String
+  department String?
+  token      String
+  joinedAt   DateTime @default(now())
+  answers    Answer[]
+
+  @@unique([gameId, staffId])
+  @@index([gameId])
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  gameId     String
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  playerId   String
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  qIndex     Int
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id])
+  choice     String   @db.Char(1)
+  correct    Boolean
+  ms         Int
+  answeredAt DateTime @default(now())
+
+  @@unique([playerId, qIndex])
+  @@index([gameId, qIndex])
+}

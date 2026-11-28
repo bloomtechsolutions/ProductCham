@@ -1,4 +1,4 @@
-import { rpc } from "@/lib/game";
+import { control } from "@/lib/engine";
 import { fail, ok } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
     const { code } = await params;
-    const { hostToken, action } = (await req.json()) as { hostToken: string; action: string };
-    return ok(await rpc("host_control", { p_code: code, p_host_token: hostToken, p_action: action }));
+    const b = (await req.json()) as { hostToken: string; action: string; expect?: { phase?: string; qIndex?: number; reviewIndex?: number } };
+    return ok(await control(code, b.hostToken, b.action, b.expect));
   } catch (e) {
     return fail(e);
   }

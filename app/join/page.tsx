@@ -54,7 +54,7 @@ function JoinForm() {
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoFocus autoComplete="name" required />
       </label>
       <label className="field">
-        <span>Staff ID</span>
+        <span>Staff ID <small>(use the same ID if you rejoin)</small></span>
         <input value={staffId} onChange={(e) => setStaffId(e.target.value)} maxLength={20} autoComplete="off" required />
       </label>
       <label className="field">

@@ -6,9 +6,9 @@ import { Brand } from "@/components/Brand";
 import { ExpandIcon, ShrinkIcon } from "@/components/Icons";
 import { Stage } from "@/components/Stage";
 import { useFullscreen } from "@/lib/useFullscreen";
-import { useHostGame } from "@/lib/useHostGame";
+import { readAuto, useHostGame } from "@/lib/useHostGame";
 
-/** Projector view: no controls, fullscreen button (or press F). */
+/** Projector view: no buttons. Press F for fullscreen, → / Space for next, ← for back. */
 export default function ScreenPage() {
   const { code } = useParams<{ code: string }>();
   const [token, setToken] = useState<string | null>(null);
@@ -44,7 +44,9 @@ export default function ScreenPage() {
 }
 
 function Screen({ code, token }: { code: string; token: string }) {
-  const { data, error, remaining } = useHostGame(code, token);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => setAuto(readAuto()), []);
+  const { data, error, remaining, untilNext } = useHostGame(code, token, auto);
   const fs = useFullscreen();
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
@@ -60,7 +62,7 @@ function Screen({ code, token }: { code: string; token: string }) {
       </header>
       {error && !data && <div className="wrap"><div className="err">{error}</div></div>}
       {data ? (
-        <Stage data={data} joinUrl={origin ? `${origin}/join?code=${code}` : ""} remaining={remaining} />
+        <Stage data={data} joinUrl={origin ? `${origin}/join?code=${code}` : ""} remaining={remaining} untilNext={untilNext} />
       ) : (
         !error && <div className="wrap muted">Loading…</div>
       )}

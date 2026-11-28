@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Product Champion · Refresher Training 2026",
-  description: "Live True/False quiz on BML products and services",
+  description: "Rapid multiple-choice quiz on BML products and services",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a0e1a" };
